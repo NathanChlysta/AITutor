@@ -3,11 +3,32 @@
     <head>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
-        
+        <script src="https://code.jquery.com/jquery-1.9.1.min.js"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="API.js"></script>
     </head>
 
     <body>
         <script id="replace_with_navbar" src="nav.js" defer></script>
-        <p>Form goes here</p>
+
+
+
+        <button id="Submit" type="button">Test</button>
+        <script>
+
+            function printResults() {
+                var request = requestResponse(1, "Hello ChatGPT", "Say anything you want");
+                console.log(request);
+            }
+
+            $(document).ready(function() {
+                let button = document.getElementById("Submit");
+                button.addEventListener("click", printResults);
+            });
+
+
+            //curl  "https://ceclnx01.cec.miamioh.edu/~johnsok9/cse383/final/index.php/chatgpt?user_prompt=what+is+an+if+statementa&system_prompt=explain+this+as+if+the+question+was+for+a+beginning+computer+science+student+in+an+intro+to+programming+class+in+python?&uniqueid=belakji&auth=uigh8iW8"
+
+        </script>
     </body>
 </html>
