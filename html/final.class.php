@@ -90,6 +90,42 @@ class final_rest
  // public static function getLevel () {
 //		return json_encode ($retData);
 //  }
+public static function getLevel() { 				
+	try {
+		//EXEC_SQL("insert into temperature (location, sensor, value>
+		$retData["result"]=GET_SQL("select * from level order by sortCode");
+		$retData["status"]=0;
+		$retData["message"]="select * from level order by sortCode";
+
+	}
+	catch  (Exception $e) {
+		$retData["status"]=1;
+		$retData["message"]=$e->getMessage();
+	}
+
+	return json_encode($retData);
+}
+
+/**
+ * Gets the level description here.
+ */
+public static function getLevelPrompt($level) {
+	try {
+
+		// TODO
+		$retData["result"]=GET_SQL("select prompt from level where levelid = '$level'");
+		$retData["status"]=0;
+		$retData["message"]="select prompt from level where levelid = '$level'";
+
+	} catch (Exception $e) {
+
+		$retData["status"] = 1;
+		$retData["message"]=$e->getMessage();
+
+	}
+
+	return json_encode($retData);
+}
 
 /**
  * @api  /api/v1/addLog/
@@ -181,9 +217,6 @@ class final_rest
  */
   public static function getLog ($date, $numrecords) {
 		
-
-
-
 	try {
 		$retData["result"] = GET_SQL("select * from log where DATE(Timestamp) = ? limit ?", $date, $numrecords);
 		$retData["status"] = 0;
@@ -202,55 +235,26 @@ class final_rest
   }
 
 
-public static function getLogSummary() {  
+	public static function getLogSummary() {  
 
 
-	try {
+		try {
 
-		$retData["result"] = GET_SQL("select * from log");
-		$retData["status"] = 0;
-		$retData["message"] = "select * from log";
+			$retData["result"] = GET_SQL("select * from log");
+			$retData["status"] = 0;
+			$retData["message"] = "select * from log";
 
-	} catch (Exception $e) {
+		} catch (Exception $e) {
 
-		$retData["status"] = 1;
-		$retData["message"] = $e->getMessage();
+			$retData["status"] = 1;
+			$retData["message"] = $e->getMessage();
+
+		}
+
+		return json_encode($retData);
 
 	}
 
-	return json_encode($retData);
-
-}
-
-
-public static function getLogDetail() {
-
-
-	
-
-
-}
-
-
-
-        public static function getLevel()
-
-        { // 180
-                        try {
-                                //EXEC_SQL("insert into temperature (location, sensor, value>
-                                $retData["result"]=GET_SQL("select * from level order by sortCode");
-                                $retData["status"]=0;
-                                $retData["message"]="insert of '$value' for location: '$location' and sensor '$sensor' accepted";
-
-                        }
-                        catch  (Exception $e) {
-                                $retData["status"]=1;
-                                $retData["message"]=$e->getMessage();
-                        }
-
-
-                return json_encode ($retData);
-        }
 }
 
 

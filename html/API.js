@@ -4,35 +4,73 @@ var phpURL = "./final.php"
 
 // curl  "https://ceclnx01.cec.miamioh.edu/~johnsok9/cse383/final/index.php/chatgpt?user_prompt=what+is+an+if+statementa&system_prompt=explain+this+as+if+the+question+was+for+a+beginning+computer+science+student+in+an+intro+to+programming+class+in+python?&uniqueid=belakji&auth=uigh8iW8"
 
+//auth: "uigh8iW8"
 
 /**
  * Makes the response to the chatGPT itermediate API. Returns the response string,
  * and logs the new information into log database.
- * @param {String} user_prompt 
- * @param {String} system_prompt 
+ * @param {int} level
+ * @param {String} user 
  */
-function requestResponse(level, user_prompt, system_prompt) {
+async function requestResponse(level, user) {
 
-    a=$.ajax({
+    let system = await getLevelPrompt(level);
 
-        url: `https://ceclnx01.cec.miamioh.edu/~johnsok9/cse383/final/index.php/chatgpt?user_prompt=${user_prompt}&system_prompt=${system_prompt}&uniqueid=belakji&auth=uigh8iW8`,
-        method: "GET"
+    return new Promise(function(resolve, reject) {
+        a=$.ajax({
 
-    }).done(function(data) {
+            url: "https://ceclnx01.cec.miamioh.edu/~johnsok9/cse383/final/index.php/chatgpt",
+            method: "POST",
+            data: {uniqueid: "belakji", auth: "uigh8iW8", system_prompt: system, user_prompt: user}
+        
+        }).done(function(data) {
 
-        console.log("Success");
+            let stringy = JSON.stringify(data);
+                
+            logData(level, user, stringy);
 
-        console.log(data);
+            console.log(data);
+                        
+            resolve(stringy);
+        
+        }).fail(function(error){
+        
+            reject(error);
+        
+        });
+    });
+    
+}
 
-    }).fail(function(error){
 
-        console.log("failure")
+/**
+ * Gets the level prompt based on the number
+ * @param {int} level 
+ */
+function getLevelPrompt(level) {
 
-        return JSON.stringify(data);
+    return new Promise(function(resolve, reject) {
+        a=$.ajax({
 
+            url: "final.php/getLevelPrompt",
+            method: "POST",
+            data: {level: level}
+    
+        }).done(function(data) {
+    
+            let system = data.result[0].prompt;
+    
+            resolve(system);
+    
+        }).fail(function(error){
+    
+            reject(error);
+    
+        });
     });
 
 }
+
 
 /**
  * Logs the data into the system.
@@ -43,8 +81,9 @@ function logData(level, input, output) {
 
     a=$.ajax({
 
-        url: `final.php/addLog?level=${level}&userprompt=${input}&chatresponse=${output}`,
-        method: "GET"
+        url: "final.php/addLog",
+        method: "POST",
+        data: {level: level, userprompt: input, chatresponse: output}
 
     }).done(function(data) {
 
@@ -54,6 +93,58 @@ function logData(level, input, output) {
 
         return JSON.stringify(error);
 
+    });
+
+}
+
+
+/**
+ * Gets the level prompt based on the number
+ * @param {int} level 
+ */
+async function getLevels() {
+
+    return new Promise(function(resolve, reject) {
+        a=$.ajax({
+
+            url: "final.php/getLevel",
+            method: "POST",
+            data: {}
+    
+        }).done(function(data) {
+    
+            resolve(JSON.stringify(data.result));
+    
+        }).fail(function(error){
+    
+            reject(JSON.stringify(error));
+    
+        });
+    });
+
+}
+
+/**
+ * Gets the history of all of the things input by the user.
+ */
+async function getHistory() {
+
+    return new Promise(function(resolve, reject) {
+        a=$.ajax({
+
+            url: "final.php/getLogSummary",
+            method: "POST",
+            data: {}
+    
+        }).done(function(data) {
+    
+            resolve(JSON.stringify(data));
+    
+        }).fail(function(error){
+    
+            reject(JSON.stringify(error));
+    
+        });
     });
 
 }
