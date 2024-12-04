@@ -8,6 +8,8 @@
       crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
       crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" href="Style.css">
   </head>
 
 </head>
@@ -15,95 +17,141 @@
 <body>
   <script id="replace_with_navbar" src="nav.js"></script>
 
-  <div align="center">
-    <h1>AI Tutor</h1>
-    <h3>CSE 383: Web Application Programing</h3>
-    <h3>Creators: John Belak, Nathan Chlysta</h3>
-  </div>
+  <header class="bg-light py-3">
+    <div class="container">
+      <div class="row">
+        <div class="col text-center">
+          <h1 class="display-4 text-primary">AI Tutor</h1>
+          <p class="lead text-muted">CSE 383: Web Application Programming</p>
+          <p class="lead text-muted">John Belak, Nathan Chlysta</p>
+        </div>
+      </div>
+    </div>
+  </header>
 
-  <!--Cards-->
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-3">
-      <div class="col mb-4">
-        <div class="card">
-          <div class="card-body">
-            <h5 class="card-title">API</h5>
-            <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional
-              content. This content is a little bit longer.</p>
-          </div>
-        </div>
-      </div>
-      <div class="col mb-4">
-        <div class="card">
-          <div class="card-body">
-            <h5 class="card-title">Docker</h5>
-            <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional
-              content. This content is a little bit longer. In fact, now it's even longer! Isn't it terrible how the
-              rest
-              don't resize to make it even with this one? Yeah that sure is going to be annoying to fix. Hell, I might
-              not fix it at all. We'll see.</p>
-          </div>
-        </div>
-      </div>
-      <div class="col mb-4">
-        <div class="card">
-          <div class="card-body">
-            <h5 class="card-title">Linux</h5>
-            <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional
-              content.</p>
-          </div>
-        </div>
-      </div>
-      <div class="col mb-4">
-        <div class="card">
-          <div class="card-body">
-            <h5 class="card-title">Jquery</h5>
-            <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional
-              content. This content is a little bit longer.</p>
-          </div>
-        </div>
-      </div>
-      <div class="col mb-4">
-        <div class="card">
+  <section class="py-5 bg-white border-bottom">
+    <div class="container text-center">
+      <h2 class="fw-bold text-dark mb-3 font18">About this System</h2>
+      <p class="text-muted">This website is an AI computer science tutor designed to give the most helpful responses possible based off of your level of expertise. It consists of five pages: </p>
+      <div class="text-start ms-5">
+        <p class="text-muted">1) The homepage (you are here)</p>
+        <p class="text-muted">2) The tutor page, where you can ask our AI tutor any and all of your software development questions</p>
+        <p class="text-muted">3) The history page, where you can view a log of past searches</p>
+        <p class="text-muted">4+5) The about pages, where you can learn about the creators of the system</p>
+    </div>
+      <p class="text-muted text-start"> This system runs on numerous different languages and frameworks to provide a user friendly
+        and efficient system for learning any new concept. Below is a list of the tools that went into the development of the system.
+      </p>
+    </div>
+  </section>
+
+  <div class="container py-5">
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      <!-- Card 1 -->
+      <div class="col d-flex">
+        <div class="card w-100">
           <div class="card-body">
             <h5 class="card-title">HTML</h5>
-            <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional
-              content. This content is a little bit longer.</p>
+            <p class="card-text">The structure of all the of the pages</p>
           </div>
         </div>
       </div>
-      <div class="col mb-4">
-        <div class="card">
+      <!-- Card 2 -->
+      <div class="col d-flex">
+        <div class="card w-100">
           <div class="card-body">
-            <h5 class="card-title">CSS</h5>
-            <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional
-              content. This content is a little bit longer.</p>
+            <h5 class="card-title">CSS and Bootstrap</h5>
+            <p class="card-text">Used for styling to give the site a minimalistic look</p>
           </div>
         </div>
       </div>
-      <div class="col mb-4">
-        <div class="card">
+      <!-- Card 3 -->
+      <div class="col d-flex">
+        <div class="card w-100">
           <div class="card-body">
             <h5 class="card-title">JavaScript</h5>
-            <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional
-              content. This content is a little bit longer.</p>
+            <p class="card-text">Runs all of the logic on each page</p>
           </div>
         </div>
       </div>
-      <div class="col mb-4">
-        <div class="card">
+      <!-- Card 4 -->
+      <div class="col d-flex">
+        <div class="card w-100">
+          <div class="card-body">
+            <h5 class="card-title">JQuery</h5>
+            <p class="card-text">Integration between JavaScript and HTML</p>
+          </div>
+        </div>
+      </div>
+      <!-- Card 5 -->
+      <div class="col d-flex">
+        <div class="card w-100">
           <div class="card-body">
             <h5 class="card-title">Ajax</h5>
-            <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional
-              content. This content is a little bit longer.</p>
+            <p class="card-text">Making API calls to both PHP code and OpenAI</p>
           </div>
         </div>
       </div>
-      <div class="col mb-4">
-        <div class="card">
+      <!-- Card 6 -->
+      <div class="col d-flex">
+        <div class="card w-100">
           <div class="card-body">
-            <h5 class="card-title">Card 9</h5>
-            <p class="card-text">Hopefully we can think of a 9th thing to put here so the grid is nice and even</p>
+            <h5 class="card-title">SQL</h5>
+            <p class="card-text">Storing Expertise levels and history</p>
+          </div>
+        </div>
+      </div>
+      <!-- Card 7 -->
+      <div class="col d-flex">
+        <div class="card w-100">
+          <div class="card-body">
+            <h5 class="card-title">Docker</h5>
+            <p class="card-text">Allows this system to run anywhere</p>
+          </div>
+        </div>
+      </div>
+      <!-- Card 8 -->
+      <div class="col d-flex">
+        <div class="card w-100">
+          <div class="card-body">
+            <h5 class="card-title">Linux</h5>
+            <p class="card-text">The website itself runs in a Linux Environment</p>
+          </div>
+        </div>
+      </div>
+      <!-- Card 9-->
+      <div class="col d-flex">
+        <div class="card w-100">
+          <div class="card-body">
+            <h5 class="card-title">OpenStack</h5>
+            <p class="card-text">Allows this AI Tutor to use a Virtual Machine on a larger computer</p>
+          </div>
+        </div>
+      </div>
+      <!-- Card 10-->
+      <div class="col d-flex">
+        <div class="card w-100">
+          <div class="card-body">
+            <h5 class="card-title">API</h5>
+            <p class="card-text">Used to make calls to OpenAI</p>
+          </div>
+        </div>
+      </div>
+      <!-- Card 11-->
+      <div class="col d-flex">
+        <div class="card w-100">
+          <div class="card-body">
+            <h5 class="card-title">PHP</h5>
+            <p class="card-text">The server code that works with SQL</p>
+          </div>
+        </div>
+      </div>
+      <!-- Card 12 -->
+      <div class="col d-flex">
+        <div class="card w-100">
+          <div class="card-body">
+            <h5 class="card-title">OpenAI</h5>
+            <p class="card-text">What comes up with the responses to user questions</p>
           </div>
         </div>
       </div>

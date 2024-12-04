@@ -148,3 +148,28 @@ async function getHistory() {
     });
 
 }
+
+/**
+ * Gets the history of all of the things input by the user.
+ */
+async function getHistoryDate(Date) {
+
+    return new Promise(function(resolve, reject) {
+        a=$.ajax({
+
+            url: "final.php/getLog",
+            method: "POST",
+            data: {date: Date, numrecords: 10}
+    
+        }).done(function(data) {
+    
+            resolve(JSON.stringify(data));
+    
+        }).fail(function(error){
+    
+            reject(JSON.stringify(error));
+    
+        });
+    });
+
+}
