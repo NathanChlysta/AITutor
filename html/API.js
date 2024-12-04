@@ -27,9 +27,7 @@ async function requestResponse(level, user) {
 
             let stringy = JSON.stringify(data);
                 
-            logData(level, user, stringy);
-
-            console.log(data);
+            logData(level, user, stringy, calculateCost(data));
                         
             resolve(stringy);
         
@@ -77,13 +75,13 @@ function getLevelPrompt(level) {
  * @param {String} input 
  * @param {String} output 
  */
-function logData(level, input, output) {
+function logData(level, input, output, money) {
 
     a=$.ajax({
 
         url: "final.php/addLog",
         method: "POST",
-        data: {level: level, userprompt: input, chatresponse: output}
+        data: {level: level, userprompt: input, chatresponse: output, cost: money}
 
     }).done(function(data) {
 
@@ -127,16 +125,18 @@ async function getLevels() {
 /**
  * Gets the history of all of the things input by the user.
  */
-async function getHistory() {
+async function getHistory(Sort) {
 
     return new Promise(function(resolve, reject) {
         a=$.ajax({
 
             url: "final.php/getLogSummary",
             method: "POST",
-            data: {}
+            data: {sort: Sort}
     
         }).done(function(data) {
+
+            console.log(data);
     
             resolve(JSON.stringify(data));
     
@@ -152,14 +152,14 @@ async function getHistory() {
 /**
  * Gets the history of all of the things input by the user.
  */
-async function getHistoryDate(Date) {
+async function getHistoryDate(Date, Sort) {
 
     return new Promise(function(resolve, reject) {
         a=$.ajax({
 
             url: "final.php/getLog",
             method: "POST",
-            data: {date: Date, numrecords: 50}
+            data: {date: Date, numrecords: 50, sort: Sort}
     
         }).done(function(data) {
     

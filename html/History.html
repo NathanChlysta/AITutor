@@ -9,24 +9,55 @@
     <script src="https://code.jquery.com/jquery-1.9.1.min.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="API.js"></script>
+    <script src="Tutor.js"></script>
+
     <link rel="stylesheet" href="Style.css">
+
 </head>
 
 <body>
     <script id="replace_with_navbar" src="nav.js"></script>
 
-    <div class="container py-5">
-        <div class="row justify-content-center">
-            <div class="col-md-6">
-                <div class="input-group">
-                    <!-- Date Selector -->
-                    <input id="Date" type="date" class="form-control" placeholder="Select a date"
-                        aria-label="Date Selector" onchange="filterSearch()">
+    <!-- Welcome message -->
+    <div class="container mt-4">
+        <p class="history-welcome">
+            Welcome to the history page. Here, you can view a log of past AI searches. Using the date selector below, 
+            select any date and you will see all searches on that date, sorted by either time, level, or cost. 
+            The sorting method can be changed via the dropdown button to the right of the date selector.
+        </p>
+    </div>
+
+
+    <!-- Top Part -->
+    <div class="container mt-5">
+        <!-- Flex container for left and right alignment -->
+        <div class="d-flex justify-content-between">
+            <!-- Dropdown on the left -->
+            <div class="container py-5">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <!-- Date Selector -->
+                        <input id="Date" type="date" class="form-control" placeholder="Select a date"
+                            aria-label="Date Selector" onchange="filterSearch()">
+                    </div>
                 </div>
+            </div>
+
+            <div class="dropdown">
+                <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButtonHistory"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                    Sort By
+                </button>
+                <ul class="dropdown-menu sort" aria-labelledby="dropdownMenuButton">
+                    <li><a class="dropdown-item" href="#" data-value="Timestamp">Time</a></li>
+                    <li><a class="dropdown-item" href="#" data-value="level">Level</a></li>
+                    <li><a class="dropdown-item" href="#" data-value="cost">Cost</a></li>
+                </ul>
             </div>
         </div>
     </div>
 
+    <!--History Table-->
     <div class="container mt-5">
         <table id="Table" class="table table-striped table-bordered font12">
             <thead>
@@ -34,7 +65,9 @@
                     <th>Timestamp</th>
                     <th>Request</th>
                     <th>Response</th>
+                    <th>Level</th>
                     <th>Tokens</th>
+                    <th>Cost</th>
                 </tr>
             </thead>
             <tbody id="history">
@@ -43,91 +76,23 @@
         </table>
     </div>
 
-    <script>
+    <!--Levels Table-->
+    <div class="container mt-5">
+        <table id="LevelTable" class="table table-striped table-bordered font12">
+            <thead>
+                <tr>
+                    <th>Level ID</th>
+                    <th>Description</th>
+                    <th>Prompt</th>
+                </tr>
+            </thead>
+            <tbody id="levels">
 
-        async function showHistory() {
+            </tbody>
+        </table>
+    </div>
 
-            let history = await getHistory();
-
-            history = JSON.parse(history).result;
-
-            console.log(history);
-
-            history.forEach(hObj => {
-
-                try {
-
-                    let responseObj = JSON.parse(hObj.outputData);
-
-                    let response = responseObj.result.message.choices[0].message.content
-                    let tokens = responseObj.result.message.usage.total_tokens;
-
-
-                    $("#history").append(
-                        `<tr class="remove">
-                                <th>${hObj.Timestamp}</th>
-                                <th>${hObj.inputData}</th>
-                                <th>${response}</th>
-                                <th>${tokens}</th>
-                            </tr>`
-                    );
-
-                } catch (Exception) {
-                    // Do nothing, this entry should be ignored
-                }
-
-            });
-
-        }
-
-        async function filterSearch() {
-
-            $(".remove").remove();
-
-            let date = $("#Date").val();
-
-            let history = await getHistoryDate(date);
-
-            history = JSON.parse(history).result;
-
-
-            history.forEach(hObj => {
-
-                try {
-
-                    let responseObj = JSON.parse(hObj.outputData);
-
-                    let response = responseObj.result.message.choices[0].message.content
-                    let tokens = responseObj.result.message.usage.total_tokens;
-
-
-                    $("#history").append(
-                        `<tr class="remove">
-                        <th>${hObj.Timestamp}</th>
-                        <th>${hObj.inputData}</th>
-                        <th>${response}</th>
-                        <th>${tokens}</th>
-                        </tr>`
-                    );
-
-                } catch (Exception) {
-                    // Do nothing, this entry should be ignored
-                }
-
-            });
-
-        }
-
-
-        $(document).ready(function () {
-
-            showHistory();
-
-            $("#Filter").click(filterSearch);
-
-        });
-
-    </script>
+    <script src="History.js"></script>
 
 </body>
 

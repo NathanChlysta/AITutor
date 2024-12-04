@@ -42,7 +42,7 @@ class final_rest
 		}
 		else {
 			try {
-				EXEC_SQL("insert into temperature (location, sensor, value, date) values (?,?,?,CURRENT_TIMESTAMP)",$location, $sensor, $value);
+				EXEC_SQL("insert into temperature (location, sensor, value) values (?,?,?)",$location, $sensor, $value);
 				$retData["status"]=0;
 				$retData["message"]="insert of '$value' for location: '$location' and sensor '$sensor' accepted";
 			}
@@ -159,13 +159,18 @@ public static function getLevelPrompt($level) {
  *     }
  *
  */
-  public static function addLog ($level,  $userprompt, $chatresponse) {
+  public static function addLog ($level,  $userprompt, $chatresponse, $cost) {
 	
 	try {
 	
-		$retData["result"] = EXEC_SQL("insert into log (inputData, outputData) values (?,?)", $userprompt, $chatresponse);
+		$now = new DateTime();
+		$now->modify('-5 hours');
+		$past = $now->format("Y-m-d H:i:s");
+
+		$retData["result"] = EXEC_SQL("insert into log (inputData, outputData, level, cost, Timestamp) values (?,?,?,?,?)"
+			, $userprompt, $chatresponse, $level, $cost, $past);
 		$retData["status"] = 0;
-		$retData["message"] = "insert into log (inputData, outputData) values (".$userprompt.", ". $chatresponse. ")";
+		$retData["message"] = "insert into log (inputData, outputData) values (".$userprompt.", ". $chatresponse. ", ". $level .")";
 
 	} catch (Exception $e) {
 
@@ -215,12 +220,12 @@ public static function getLevelPrompt($level) {
  *     }
  *
  */
-  public static function getLog ($date, $numrecords) {
+  public static function getLog($date, $numrecords, $sort) {
 		
 	try {
-		$retData["result"] = GET_SQL("select * from log where DATE(Timestamp) = ? limit ?", $date, $numrecords);
+		$retData["result"] = GET_SQL("select * from log where DATE(Timestamp) = ? order by $sort limit ?", $date, $numrecords);
 		$retData["status"] = 0;
-		$retData["message"] = "select * from log where Timestamp = $date";
+		$retData["message"] = "select * from log where DATE(TimeStamp) = $date ordery by $sort limit $numrecords";
 	
 	} catch (Exception $e) {
 
@@ -235,14 +240,14 @@ public static function getLevelPrompt($level) {
   }
 
 
-	public static function getLogSummary() {  
+	public static function getLogSummary($sort) {  
 
 
 		try {
 
-			$retData["result"] = GET_SQL("select * from log");
+			$retData["result"] = GET_SQL("select * from log order by $sort");
 			$retData["status"] = 0;
-			$retData["message"] = "select * from log";
+			$retData["message"] = "select * from log order by $sort";
 
 		} catch (Exception $e) {
 
