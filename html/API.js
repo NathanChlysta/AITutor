@@ -159,7 +159,7 @@ async function getHistoryDate(Date) {
 
             url: "final.php/getLog",
             method: "POST",
-            data: {date: Date, numrecords: 10}
+            data: {date: Date, numrecords: 50}
     
         }).done(function(data) {
     
