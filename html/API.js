@@ -7,6 +7,20 @@ var phpURL = "./final.php"
 //auth: "uigh8iW8"
 
 /**
+ * Removes any escape characters
+ * @param {String} input 
+ * @returns 
+ */
+function escapeHTML(input) {
+    return input
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+/**
  * Makes the response to the chatGPT itermediate API. Returns the response string,
  * and logs the new information into log database.
  * @param {int} level
@@ -27,7 +41,7 @@ async function requestResponse(level, user) {
 
             let stringy = JSON.stringify(data);
                 
-            logData(level, user, stringy, calculateCost(data));
+            logData(level, escapeHTML(user), stringy, calculateCost(data));
                         
             resolve(stringy);
         

@@ -20,9 +20,9 @@
 
     <!-- Welcome message -->
     <div class="container mt-4">
-        <p class="history-welcome">
-            Welcome to the history page. Here, you can view a log of past AI searches. Using the date selector below, 
-            select any date and you will see all searches on that date, sorted by either time, level, or cost. 
+        <p class="welcome">
+            Welcome to the history page. Here, you can view a log of past AI searches. Using the date selector below,
+            select any date and you will see all searches on that date, sorted by either time, level, or cost.
             The sorting method can be changed via the dropdown button to the right of the date selector.
         </p>
     </div>
@@ -50,11 +50,18 @@
                 </button>
                 <ul class="dropdown-menu sort" aria-labelledby="dropdownMenuButton">
                     <li><a class="dropdown-item" href="#" data-value="Timestamp">Time</a></li>
-                    <li><a class="dropdown-item" href="#" data-value="level">Level</a></li>
+                    <li><a class="dropdown-item" href="#" data-value="level">Expertise</a></li>
                     <li><a class="dropdown-item" href="#" data-value="cost">Cost</a></li>
                 </ul>
             </div>
         </div>
+    </div>
+
+    <!-- Place for All Input to Go -->
+    <div class="container d-flex text-container align-items-center my-5 centered">
+        <span class="text-muted small tokensIn"><b>Tokens In:    </b></span>
+        <span class="text-muted small tokensOut"><b>Tokens Out:  </b></span>
+        <span class="text-muted small totalCost"><b>Total Cost:  </b></span>
     </div>
 
     <!--History Table-->

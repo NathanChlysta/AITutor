@@ -2,6 +2,7 @@ let level = 0;
 let totalTokens = 0;
 let totalCost = 0.0;
 
+
 /*
 * Given the data that is returned, will parse out the tokens
 * and calcualate and return the cost the entire query was made.
@@ -58,16 +59,89 @@ async function printResults() {
         return `Total Tokens: ${totalTokens} ($${totalCost})`;
     });
 
-    // this removes the "reponse goes here" text when the first response is given
-    const responseBox = $('#responseBox');
-    if (responseBox.val().trim() === "Responses will appear here") {
-        responseBox.val(""); // Clear the placeholder text
+    appendDelay(convertGptToHTML(responseContent), 0);
+
+}
+
+/**
+ * Takes the response from Chat GPT and formats it so that it appears as crisp
+ * HTML instead of whatever chatGPT is doing.
+ * @param {String} ChatResposne 
+ */
+function convertGptToHTML(ChatResposne) {
+
+    formattingString = ChatResposne;
+
+    formattingString = alternateReplace(formattingString, "***", "<b><i>", "</i></b>");
+
+    formattingString = alternateReplace(formattingString, "**", "<b>", "</b>");
+
+    formattingString = alternateReplace(formattingString, "*", "<i>", "</i>");
+
+    formattingString = alternateReplace(formattingString, "~~", "<del>", "</del>");
+
+    formattingString = alternateReplace(formattingString, "`", "<code>", "</code>");
+
+    return formattingString;
+
+}
+
+/**
+ * Loops through a string, and replaces every part of the string with
+ * different pieces, so that chatGPT can be formated into HMTL
+ * @param {String} stringToSearch the string to search through
+ * @param {String} initialReplace the initial replacement
+ * @param {String} secondReplace the second replacement
+ */
+function alternateReplace(stringToSearch, stringToReplace, initialReplace, secondReplace) {
+
+    newString = stringToSearch;
+
+    noneFound = false;
+
+    start = true;
+
+    while(!noneFound) {
+        
+        index = newString.indexOf(stringToReplace);
+
+        if (index === -1) {
+            break;
+        }
+
+        if (start) {
+
+            newString = newString.slice(0, index) + initialReplace + newString.slice(index + stringToReplace.length);
+
+        } else {
+
+            newString = newString.slice(0, index) + secondReplace + newString.slice(index + stringToReplace.length);
+
+        }
+
+        start = !start;
+
     }
 
-    // Append the new response to the textarea
-    $('#responseBox').val(function(_, currentValue) {
-        return currentValue + "\n\n***" + input + "***" + "\n\n\n" +  responseContent + "\n\n";
-    });
+    return newString;
+
+}
+
+
+/**
+ * Prints out the string that is being responded to the user.
+ * @param {String} toPrint the string to print out
+ * @returns Nothing, returns when it is done and over with
+ */
+function appendDelay(toPrint, index) {
+
+        if (index > toPrint.length) {
+            return;
+        }
+
+        $(".output").html(toPrint.slice(0, index));
+        setTimeout(appendDelay, 20, toPrint, ++index);
+
 }
 
 /*

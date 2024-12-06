@@ -6,12 +6,16 @@ let levels;
  */
 async function filterSearch() {
 
+    // Removes what was there before
     $(".remove").remove();
 
+    // Gets the date value input by the user.
     let date = $("#Date").val();
 
     let history;
 
+    // If a date is input, then it gets everything in that date based on the sort
+    // if there is no date, then just gets it form the sort
     if (date === "") {
         history = await getHistory(sort);
         console.log(sort);
@@ -34,6 +38,12 @@ async function filterSearch() {
         console.error("Levels not defined/invalid");
     }
 
+    let tokensIn = 0;
+    let tokensOut = 0;
+    let totalTokens = 0;
+    let totalCost = 0;
+
+    // For each history item, adds it to the table
     history.forEach(hObj => {
 
         try {
@@ -45,12 +55,15 @@ async function filterSearch() {
 
             let loopCost = calculateCost(responseObj);
 
+            totalCost += loopCost;
+            tokensIn += responseObj.result.message.usage.prompt_tokens;
+            totalTokens += tokens;
 
             $("#history").append(
                 `<tr class="remove">
                         <th>${hObj.Timestamp}</th>
-                        <th>${hObj.inputData}</th>
-                        <th>${response}</th>
+                        <th>${String(hObj.inputData)}</th>
+                        <th>${convertGptToHTML(response)}</th>
                         <th>${levelMap.get(hObj.level)}</th>
                         <th>${tokens}</th>
                         <th>$${loopCost}</th>
@@ -62,6 +75,13 @@ async function filterSearch() {
         }
 
     });
+
+    tokensOut = totalTokens - tokensIn;
+
+    $(".tokensIn").html(`<b>Tokens In: </b> ${tokensIn}`);
+    $(".tokensOut").html(`<b>Tokens Out: </b> ${tokensOut}`);
+    $(".totalCost").html(`<b>Total Cost: </b> ${totalCost}`);
+
 
 }
 

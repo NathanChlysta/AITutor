@@ -223,9 +223,9 @@ public static function getLevelPrompt($level) {
   public static function getLog($date, $numrecords, $sort) {
 		
 	try {
-		$retData["result"] = GET_SQL("select * from log where DATE(Timestamp) = ? order by $sort limit ?", $date, $numrecords);
+		$retData["result"] = GET_SQL("select * from log where DATE(Timestamp) = ? order by $sort DESC limit ?", $date, $numrecords);
 		$retData["status"] = 0;
-		$retData["message"] = "select * from log where DATE(TimeStamp) = $date ordery by $sort limit $numrecords";
+		$retData["message"] = "select * from log where DATE(TimeStamp) = $date ordery by $sort DESC limit $numrecords";
 	
 	} catch (Exception $e) {
 
@@ -245,9 +245,9 @@ public static function getLevelPrompt($level) {
 
 		try {
 
-			$retData["result"] = GET_SQL("select * from log order by $sort");
+			$retData["result"] = GET_SQL("select * from log order by $sort DESC");
 			$retData["status"] = 0;
-			$retData["message"] = "select * from log order by $sort";
+			$retData["message"] = "select * from log order by $sort DESC";
 
 		} catch (Exception $e) {
 

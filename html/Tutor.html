@@ -13,6 +13,16 @@
     <body>
         <script id="replace_with_navbar" src="nav.js" defer></script>
 
+        <div class="container mt-4">
+            <p class="welcome">
+                Welcome to our AI computer science tutor! Before entering a request in the bar at the bottom of this page,
+                please select your level of expertise using the grey button below this text. If you are new to computer
+                science, select "novice". If you are getting comfortable with the subject but know you still have a long 
+                way to go, select "competant". If you are already working in the indsustry or are an advanced student, "Guru"
+                will be right for you. We urge you to be honest with yourself, as the information you recieve will benefit
+                you the most when your selected level is accurate. Happy learning!
+            </p>
+        </div>
         <div class="container mt-5">
             <!-- Flex container for left and right alignment -->
             <div class="d-flex justify-content-between">
@@ -31,9 +41,11 @@
             </div>
         </div>
 
-        <!---The Repsponse Box-->
-        <div class="container mt-4">
-            <textarea id="responseBox" class="form-control" rows="10" readonly>Responses will appear here</textarea>
+        <!--Place for the user to respond to-->
+        <div class="container mt-5">
+            <div class="rounded-text-box responseBox">
+                <p class="output"></p>
+            </div>
         </div>
 
         <!-- Area for the user to input their question -->

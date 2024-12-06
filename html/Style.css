@@ -6,11 +6,6 @@
     font-size: 18px;
 }
 
-#responseBox {
-    resize: none;
-    height: 400px;
-}
-
 .card {
     border: 1px solid #ddd;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -62,8 +57,65 @@
     align-items: center; 
 }
 
-.history-welcome {
-    color: #495057; /* Dark gray color */
-    font-size: 1.1rem; /* Slightly larger font size for readability */
-    margin-bottom: 1rem; /* Some space below the message */
+.welcome {
+    color: #495057; 
+    font-size: 1.1rem; 
+    margin-bottom: 1rem; 
+}
+
+.w-66 {
+    width: 66.66%;
+}
+
+.card .card-text {
+  opacity: 0; 
+  transition: opacity 0.3s ease; 
+}
+
+.card:hover .card-text {
+  opacity: 1; 
+}
+
+.input-group {
+  border-radius: 8px; 
+  overflow: hidden; 
+}
+
+.input-group .form-control {
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+}
+
+.input-group .btn {
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px; 
+}
+
+img[alt="Centered Image"] {
+    border: 1px solid #ddd;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+  img[alt="Centered Image"]:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .rounded-text-box {
+    border: 1px solid #ced4da;
+    border-radius: 0.375rem; 
+    padding: 0.5rem 1rem; 
+    background-color: #f8f9fa; 
+}
+
+.rounded-text-box {
+  border: 1px solid #ced4da;
+  border-radius: 0.375rem;
+  padding: 0.5rem 1rem;
+  background-color: #f8f9fa;
+}
+
+.responseBox {
+  resize: none;
+  height: 250px;
+  overflow: auto;
 }
