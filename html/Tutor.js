@@ -18,8 +18,8 @@ function calculateCost(data) {
     let output = total - input;
 
     // Calculates the rate
-    let costInput = 2.50 / 1000000;
-    let costOutput = 5.00 / 1000000;
+    let costInput = 0.15 / 1000000;
+    let costOutput = 0.60 / 1000000;
 
     // Calculates cost
     let totalInputCost = costInput * input;
@@ -59,74 +59,52 @@ async function printResults() {
         return `Total Tokens: ${totalTokens} ($${totalCost})`;
     });
 
-    appendDelay(convertGptToHTML(responseContent), 0);
+    appendDelay(formatChatGPTOutputToHTML(responseContent), 0);
 
 }
 
 /**
- * Takes the response from Chat GPT and formats it so that it appears as crisp
- * HTML instead of whatever chatGPT is doing.
- * @param {String} ChatResposne 
+ * Function written by ChatGPT on how it formats itself.
+ * @param {String} text 
+ * @returns the formatted string.
  */
-function convertGptToHTML(ChatResposne) {
+function formatChatGPTOutputToHTML(text) {
+    // Replace **bold** with <b>bold</b>
+    text = text.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    
+    // Replace *italic* with <i>italic</i>
+    text = text.replace(/\*(.+?)\*/g, '<i>$1</i>');
+    
+    // Replace `inline code` with <code>inline code</code>
+    text = text.replace(/`([^`]+)`/g, '<code>$1</code>');
+    
+    // Replace ### Heading with <h3>Heading</h3>
+    text = text.replace(/###\s*(.+)/g, '<h3>$1</h3>');
+    
+    // Replace ## Heading with <h2>Heading</h2>
+    text = text.replace(/##\s*(.+)/g, '<h2>$1</h2>');
+    
+    // Replace # Heading with <h1>Heading</h1>
+    text = text.replace(/#\s*(.+)/g, '<h1>$1</h1>');
+    
+    // Replace unordered lists (- item) with <ul><li>item</li></ul>
+    text = text.replace(/(?:^|\n)-\s*(.+)/g, '<ul><li>$1</li></ul>');
+    // Merge consecutive <ul> tags into one
+    text = text.replace(/<\/ul>\s*<ul>/g, '');
 
-    formattingString = ChatResposne;
+    // Replace ordered lists (1. item) with <ol><li>item</li></ol>
+    text = text.replace(/(?:^|\n)\d+\.\s*(.+)/g, '<ol><li>$1</li></ol>');
+    // Merge consecutive <ol> tags into one
+    text = text.replace(/<\/ol>\s*<ol>/g, '');
+    
+    // Replace links [text](url) with <a href="url">text</a>
+    text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
 
-    formattingString = alternateReplace(formattingString, "***", "<b><i>", "</i></b>");
-
-    formattingString = alternateReplace(formattingString, "**", "<b>", "</b>");
-
-    formattingString = alternateReplace(formattingString, "*", "<i>", "</i>");
-
-    formattingString = alternateReplace(formattingString, "~~", "<del>", "</del>");
-
-    formattingString = alternateReplace(formattingString, "`", "<code>", "</code>");
-
-    return formattingString;
-
+    // Replace mathematical exponents like \( 2^{20} \) with 2<sup>20</sup>
+    text = text.replace(/\\\((\d+)\^\{(\d+)\}\\\)/g, '$1<sup>$2</sup>');
+    
+    return text;
 }
-
-/**
- * Loops through a string, and replaces every part of the string with
- * different pieces, so that chatGPT can be formated into HMTL
- * @param {String} stringToSearch the string to search through
- * @param {String} initialReplace the initial replacement
- * @param {String} secondReplace the second replacement
- */
-function alternateReplace(stringToSearch, stringToReplace, initialReplace, secondReplace) {
-
-    newString = stringToSearch;
-
-    noneFound = false;
-
-    start = true;
-
-    while(!noneFound) {
-        
-        index = newString.indexOf(stringToReplace);
-
-        if (index === -1) {
-            break;
-        }
-
-        if (start) {
-
-            newString = newString.slice(0, index) + initialReplace + newString.slice(index + stringToReplace.length);
-
-        } else {
-
-            newString = newString.slice(0, index) + secondReplace + newString.slice(index + stringToReplace.length);
-
-        }
-
-        start = !start;
-
-    }
-
-    return newString;
-
-}
-
 
 /**
  * Prints out the string that is being responded to the user.

@@ -91,11 +91,11 @@
   border-bottom-right-radius: 8px; 
 }
 
-img[alt="Centered Image"] {
+.floatImage {
     border: 1px solid #ddd;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-  img[alt="Centered Image"]:hover {
+.floatImage:hover {
     transform: scale(1.05);
     box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.2);
   }
@@ -119,3 +119,42 @@ img[alt="Centered Image"] {
   height: 250px;
   overflow: auto;
 }
+
+.accordion-button {
+  height: 50px;
+}
+
+.accordion-header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0.5rem; 
+}
+
+.accordion-header .container span {
+  flex: 1; 
+  text-align: left; 
+}
+
+.accordion-header .container span:first-child {
+  text-align: left;
+}
+
+.accordion-header .container span:last-child {
+  text-align: left; 
+}
+
+.accordion-button:not(.collapsed) {
+  color: inherit;
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.accordion-button:focus {
+  box-shadow: none;
+  outline: none;
+}
+
+

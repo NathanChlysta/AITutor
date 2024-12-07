@@ -1,67 +1,100 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="en">
-    <head>
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
-        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
-        <script src="https://code.jquery.com/jquery-1.9.1.min.js"></script>
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-        <script src="API.js"></script>
-        <link rel="stylesheet" href="Style.css">
-    </head>
 
-    <body>
-        <script id="replace_with_navbar" src="nav.js" defer></script>
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://code.jquery.com/jquery-1.9.1.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="API.js"></script>
+    <link rel="stylesheet" href="Style.css">
+</head>
 
-        <div class="container mt-4">
-            <p class="welcome">
-                Welcome to our AI computer science tutor! Before entering a request in the bar at the bottom of this page,
-                please select your level of expertise using the grey button below this text. If you are new to computer
-                science, select "novice". If you are getting comfortable with the subject but know you still have a long 
-                way to go, select "competant". If you are already working in the indsustry or are an advanced student, "Guru"
-                will be right for you. We urge you to be honest with yourself, as the information you recieve will benefit
-                you the most when your selected level is accurate. Happy learning!
-            </p>
+<body>
+    <script id="replace_with_navbar" src="nav.js" defer></script>
+
+
+
+    <div class="container mt-4">
+        <p class="welcome">
+            Welcome to our AI computer science tutor! Before entering a request in the bar at the bottom of this page,
+            please select your level of expertise using the grey button below this text. If you are new to computer
+            science, select "novice". If you are getting comfortable with the subject but know you still have a long
+            way to go, select "competant". If you are already working in the indsustry or are an advanced student,
+            "Guru"
+            will be right for you. We urge you to be honest with yourself, as the information you recieve will benefit
+            you the most when your selected level is accurate. Happy learning!
+        </p>
+    </div>
+    <div class="container mt-5">
+        <!-- Flex container for left and right alignment -->
+        <div class="d-flex justify-content-between">
+            <!-- Dropdown on the left -->
+            <div class="dropdown">
+                <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                    Select Expertise
+                </button>
+                <ul class="dropdown-menu expertise" aria-labelledby="dropdownMenuButton">
+                    <!--Populated in later-->
+                </ul>
+            </div>
+
+            <!-- Label on the right -->
+            <label id="TokenLabel" class="ms-2">Total Tokens: 0 ($0.00)</label>
         </div>
-        <div class="container mt-5">
-            <!-- Flex container for left and right alignment -->
-            <div class="d-flex justify-content-between">
-                <!-- Dropdown on the left -->
-                <div class="dropdown">
-                    <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
-                        Select Expertise
-                    </button>
-                    <ul class="dropdown-menu expertise" aria-labelledby="dropdownMenuButton">
-                        <!--Populated in later-->
-                    </ul>
+    </div>
+
+    <!--Place for the user to respond to-->
+    <div class="container mt-5">
+        <div class="rounded-text-box responseBox">
+            <p class="output"></p>
+        </div>
+    </div>
+
+    <!-- Area for the user to input their question -->
+    <div class="container mt-5">
+        <div class="input-group">
+            <div class="input-group-prepend">
+                <div id="spinner" class="spinner-border d-none" role="status">
+                    <span class="sr-only"></span>
                 </div>
-        
-                <!-- Label on the right -->
-                <label id="TokenLabel" class="ms-2">Total Tokens: 0 ($0.00)</label>
             </div>
+            <input type="text" id="Input" class="form-control" placeholder="Ask me anything!" aria-label="Text input">
+            <button class="btn btn-primary" type="button" id="Submit">Submit</button>
         </div>
+    </div>
+    <br>
 
-        <!--Place for the user to respond to-->
-        <div class="container mt-5">
-            <div class="rounded-text-box responseBox">
-                <p class="output"></p>
-            </div>
-        </div>
+    <!--Images at the Bottom-->
+    <div class="d-flex justify-content-center align-items-center bg-light">
+        <div class="w-66">
+            <div class="row">
+                <div class="col-md-6">
 
-        <!-- Area for the user to input their question -->
-        <div class="container mt-5">
-            <div class="input-group">
-                <div class="input-group-prepend">
-                    <div id="spinner" class="spinner-border d-none" role="status">
-                        <span class="sr-only"></span>
-                    </div>
+                    <img src="./Images/stockCode.png" alt="Structre of the System"
+                        class="img-fluid rounded w-100 floatImage">
+
                 </div>
-                <input type="text" id="Input" class="form-control" placeholder="Ask me anything!" aria-label="Text input">
-                <button class="btn btn-primary" type="button" id="Submit">Submit</button>
+                <div class="col-md-6">
+
+                    <img src="./Images/codingClass.png" alt="OpenAI Logo" class="img-flud rounded w-100 h-100 floatImage">
+
+                </div>
             </div>
         </div>
-        <p></p>
+    </div>
 
-        <script src="Tutor.js"></script>
-    </body>
+    <script src="Tutor.js"></script>
+
+    <!--Pictures expand the page when hovered over
+    this makes that not happen-->
+    <p></p>
+    <p></p>
+
+</body>
+
 </html>

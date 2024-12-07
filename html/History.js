@@ -43,6 +43,8 @@ async function filterSearch() {
     let totalTokens = 0;
     let totalCost = 0;
 
+    let loopCounter = 0;
+
     // For each history item, adds it to the table
     history.forEach(hObj => {
 
@@ -59,19 +61,59 @@ async function filterSearch() {
             tokensIn += responseObj.result.message.usage.prompt_tokens;
             totalTokens += tokens;
 
-            $("#history").append(
-                `<tr class="remove">
+            
+
+            console.log("APPENDING");
+            $(".accordion").append(
+
+                `
+                <div class="accordion-item remove">
+                    <h2 class="accordion-header accordion-flush" id="panelsStayOpen-heading${loopCounter}">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapse${loopCounter}" aria-expanded="true" aria-controls="panelsStayOpen-collapse${loopCounter}">
+                        <div class="container d-flex text-container align-items-center my-5 centered">
+                            <span class="text-muted small"><b>Date: ${hObj.Timestamp}</b></span>
+                            <span class="text-muted small"><b>${hObj.inputData.slice(0, 50) + "..."}</b></span>
+                            <span class="text-muted small"><b>Cost: $${loopCost}</b></span>
+                        </div>
+                    </button>
+                    </h2>
+                    <div id="panelsStayOpen-collapse${loopCounter}" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-heading${loopCounter}">
+                    <div class="accordion-body">
+                            <table id="Table" class="table table-striped table-bordered font12">
+
+                        <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Request</th>
+                            <th>Response</th> 
+                            <th>Level</th>
+                            <th>Tokens</th>
+                            <th>Cost</th>
+                        </tr>
+                    </thead>
+                    <tbody>
                         <th>${hObj.Timestamp}</th>
                         <th>${String(hObj.inputData)}</th>
-                        <th>${convertGptToHTML(response)}</th>
+                        <th>${formatChatGPTOutputToHTML(response)}</th>
                         <th>${levelMap.get(hObj.level)}</th>
                         <th>${tokens}</th>
                         <th>$${loopCost}</th>
-                </tr>`
+                    </tbody>
+
+                    </table>
+                    </div>
+                    </div>
+                </div>
+
+                `
+
+
             );
 
         } catch (Exception) {
             console.log(Exception);
+        } finally {
+            loopCounter++;
         }
 
     });
@@ -80,8 +122,7 @@ async function filterSearch() {
 
     $(".tokensIn").html(`<b>Tokens In: </b> ${tokensIn}`);
     $(".tokensOut").html(`<b>Tokens Out: </b> ${tokensOut}`);
-    $(".totalCost").html(`<b>Total Cost: </b> ${totalCost}`);
-
+    $(".totalCost").html(`<b>Total Cost: </b> $${totalCost.toFixed(10)}`);
 
 }
 
