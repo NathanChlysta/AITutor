@@ -158,3 +158,25 @@
 }
 
 
+.chat-container {
+  display: flex;
+  justify-content: flex-end;
+  margin: 10px; 
+}
+
+.chat-container-response {
+  display: flex;
+  justify-content: flex-start;
+  margin: 10px;
+}
+
+.chat-bubble {
+  max-width: 60%; 
+  padding: 10px 15px; 
+  border-radius: 15px; 
+  background-color: lightgray; 
+  color: black;
+  position: relative;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}

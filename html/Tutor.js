@@ -59,7 +59,19 @@ async function printResults() {
         return `Total Tokens: ${totalTokens} ($${totalCost})`;
     });
 
-    appendDelay(formatChatGPTOutputToHTML(responseContent), 0);
+    let userInput = `<div class="chat-container">
+                        <div class="chat-bubble right">
+                            ${formatChatGPTOutputToHTML(input)}
+                        </div>
+                    </div>
+                    <div class="chat-container-response">
+                        <div class="chat-bubble">`
+
+    $('#Submit').prop('disabled', true);
+    console.log("disabled");
+    await appendDelay(formatChatGPTOutputToHTML(userInput + " " + responseContent), userInput.length);
+    $('#Submit').prop('disabled', false);
+    console.log("enabled");
 
 }
 
@@ -79,13 +91,13 @@ function formatChatGPTOutputToHTML(text) {
     text = text.replace(/`([^`]+)`/g, '<code>$1</code>');
     
     // Replace ### Heading with <h3>Heading</h3>
-    text = text.replace(/###\s*(.+)/g, '<h3>$1</h3>');
+    text = text.replace(/###\s*(.+)/g, '<h6>$1</h6>');
     
     // Replace ## Heading with <h2>Heading</h2>
-    text = text.replace(/##\s*(.+)/g, '<h2>$1</h2>');
+    text = text.replace(/##\s*(.+)/g, '<h5>$1</h5>');
     
     // Replace # Heading with <h1>Heading</h1>
-    text = text.replace(/#\s*(.+)/g, '<h1>$1</h1>');
+    text = text.replace(/#\s*(.+)/g, '<h4>$1</h4>');
     
     // Replace unordered lists (- item) with <ul><li>item</li></ul>
     text = text.replace(/(?:^|\n)-\s*(.+)/g, '<ul><li>$1</li></ul>');
@@ -117,7 +129,7 @@ function appendDelay(toPrint, index) {
             return;
         }
 
-        $(".output").html(toPrint.slice(0, index));
+        $(".output").html(toPrint.slice(0, index) + "</div></div>");
         setTimeout(appendDelay, 20, toPrint, ++index);
 
 }
